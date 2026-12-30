@@ -4,4 +4,4 @@ __pycache__/
 .pytest_cache/
 runs/
 data/
-kaggle/train/train.py
+kaggle/train*/train.py

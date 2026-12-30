@@ -42,12 +42,12 @@ class Sign:
 
 
 class Classifier:
-    def __init__(self, weights: str | Path):
+    def __init__(self, weights: str | Path, model: str | Path | None = None):
         weights = Path(weights)
         self.labels = json.loads((weights / "labels.json").read_text())
         opts = ort.SessionOptions()
         opts.intra_op_num_threads = 1
-        self.net = ort.InferenceSession(str(weights / "signnet.onnx"), opts, providers=["CPUExecutionProvider"])
+        self.net = ort.InferenceSession(str(model or weights / "signnet.onnx"), opts, providers=["CPUExecutionProvider"])
 
     def __call__(self, clip: np.ndarray, aspect: float) -> np.ndarray:
         """clip (T,144,3) -> probabilities over the signs plus a last "no sign" entry."""
